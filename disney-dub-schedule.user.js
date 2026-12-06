@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Disney+ Hebrew dubbing schedule (English on most days)
 // @namespace    https://github.com/arbiv/disney-dub-schedule
-// @version      2.2.0
-// @description  Allows non-English audio on Disney+ only on selected weekdays (default Mon and Thu). On other days every non-English audio row (Hebrew, Spanish, ...) is hidden and English audio is selected automatically.
+// @version      2.3.0
+// @description  Allows non-English audio on Disney+ only on selected weekdays (default Friday). On other days every non-English audio row (Hebrew, Spanish, ...) is hidden and English audio is selected automatically.
 // @author       arbiv
 // @homepageURL  https://github.com/arbiv/disney-dub-schedule
 // @updateURL    https://raw.githubusercontent.com/arbiv/disney-dub-schedule/main/disney-dub-schedule.user.js
@@ -45,7 +45,7 @@
   'use strict';
 
   // ===================== CONFIG =====================
-  const ALLOWED_DAYS = [1, 4];      // all audio languages allowed on these days; other days = English only. Date().getDay(): Sun=0, Mon=1 ... Thu=4 ... Sat=6
+  const ALLOWED_DAYS = [5];         // all audio languages allowed on these days; other days = English only. Date().getDay(): Sun=0, Mon=1 ... Fri=5, Sat=6
   const PREFERRED = 'English';      // the only audio language allowed on restricted days (key of LANGS)
   const SHOW_TOAST = true;          // small Hebrew message once per title
   const MUTE_DURING_SWITCH = false;  // mute the video only while switching away from a non-English language
@@ -61,7 +61,7 @@
     English: /^(english|אנגלית)(?![\p{L}])/iu,
   };
   const AD_RE = /audio description|תיאור/i;   // English audio-description tracks stay visible but are never auto-picked
-  const TOAST_TEXT = 'היום האודיו רק באנגלית. שפות אחרות זמינות רק בימי שני וחמישי.';
+  const TOAST_TEXT = 'היום האודיו רק באנגלית. שפות אחרות זמינות רק בימי שישי.';
 
   // Selectors (see structure above)
   const SEL = {
